@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Will You Go Out With Me?</title>
+
+    <style>
+ 	.picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            font-family: "Courier New", monospace;
+
+            /* Pink sky */
+            background:
+                radial-gradient(circle at 20% 20%, #ffd6ed 0 3px, transparent 4px),
+                radial-gradient(circle at 80% 30%, #ffffff 0 2px, transparent 3px),
+                linear-gradient(#f58bc5, #ffd1e8 65%, #ff9dcc);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Small stars */
+        .star {
+            position: absolute;
+            color: white;
+            font-size: 25px;
+            opacity: 0.8;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        .star1 { top: 15%; left: 10%; }
+        .star2 { top: 25%; right: 12%; }
+        .star3 { top: 50%; left: 5%; }
+        .star4 { top: 45%; right: 7%; }
+        .star5 { bottom: 25%; left: 15%; }
+
+        @keyframes twinkle {
+            from {
+                opacity: 0.3;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* Clouds */
+        .cloud {
+            position: absolute;
+            background: white;
+            width: 150px;
+            height: 45px;
+            border-radius: 50px;
+            opacity: 0.85;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: "";
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .cloud::before {
+            width: 70px;
+            height: 70px;
+            left: 25px;
+            bottom: 10px;
+        }
+
+        .cloud::after {
+            width: 55px;
+            height: 55px;
+            right: 20px;
+            bottom: 8px;
+        }
+
+        .cloud1 {
+            top: 12%;
+            right: -30px;
+            transform: scale(1.1);
+        }
+
+        .cloud2 {
+            top: 55%;
+            left: -40px;
+            transform: scale(1.4);
+        }
+
+        /* Main box */
+        .container {
+            width: 90%;
+            max-width: 650px;
+            height: 90vh;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Image box */
+        .picture {
+            width: 180px;
+            height: 180px;
+
+            background: #20202a;
+
+            border: 6px solid #fff;
+            outline: 5px solid #d72b78;
+
+            box-shadow:
+                0 0 0 8px #ffb5d7,
+                10px 12px 0 #a51d5d;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            margin-bottom: 45px;
+
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Cute character */
+        .picture img {
+             	width: 100%;
+    		height: 100%;
+    		object-fit: cover;
+	 }
+
+        /* Question */
+        h1 {
+            color: white;
+
+            font-size: clamp(28px, 6vw, 50px);
+
+            text-align: center;
+            line-height: 1.1;
+
+            text-shadow:
+                4px 4px 0 #c71d67,
+                -2px -2px 0 #c71d67;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 35px;
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            justify-content: center;
+
+            position: relative;
+            width: 100%;
+        }
+
+        button {
+            font-family: "Courier New", monospace;
+            font-weight: bold;
+            cursor: pointer;
+
+            border-radius: 12px;
+
+            transition: 0.2s;
+        }
+
+        /* YES */
+        #yes {
+            background: #ed1971;
+            color: white;
+
+            font-size: 28px;
+
+            padding: 12px 30px;
+
+            border: 5px solid white;
+
+            box-shadow:
+                0 6px 0 #a91450,
+                0 0 0 4px #f78ab8;
+        }
+
+        #yes:hover {
+            transform: scale(1.1);
+            background: #ff2d83;
+        }
+
+        /* NO */
+        #no {
+            background: #ffe8f2;
+            color: #d52a70;
+
+            font-size: 18px;
+
+            padding: 10px 25px;
+
+            border: 3px solid #e65b94;
+
+            position: relative;
+        }
+
+        #no:hover {
+            transform: scale(0.95);
+        }
+
+        /* Small text */
+        .small-text {
+            margin-top: 25px;
+
+            color: #a91e58;
+
+            font-weight: bold;
+
+            font-size: 15px;
+
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* Ground */
+        .ground {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+
+            width: 100%;
+            height: 80px;
+
+            background: #d72b78;
+
+            border-top: 8px dotted #f36fa8;
+        }
+
+        /* Hearts */
+        .heart {
+            position: absolute;
+            color: #e9327d;
+            font-size: 25px;
+
+            animation: rise 5s linear infinite;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-400px);
+                opacity: 0;
+            }
+        }
+
+        .heart1 {
+            bottom: 50px;
+            left: 20%;
+        }
+
+        .heart2 {
+            bottom: 30px;
+            right: 20%;
+            animation-delay: 2s;
+        }
+
+        .heart3 {
+            bottom: 60px;
+            left: 70%;
+            animation-delay: 1s;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+
+            .picture {
+                width: 140px;
+                height: 140px;
+            }
+
+            .character {
+                font-size: 65px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            #yes {
+                font-size: 22px;
+            }
+
+            #no {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Stars -->
+    <div class="star star1">✦</div>
+    <div class="star star2">✧</div>
+    <div class="star star3">✦</div>
+    <div class="star star4">✧</div>
+    <div class="star star5">✦</div>
+
+    <!-- Clouds -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+
+    <!-- Floating hearts -->
+    <div class="heart heart1">♥</div>
+    <div class="heart heart2">♥</div>
+    <div class="heart heart3">♥</div>
+
+    <!-- Main website -->
+    <div class="container">
+
+        <div class="picture">
+           <img src="file:///C:/Users/ACER/OneDrive/Documents%20-%20Copy/html/dog.jpeg" alt="dog">
+        </div>
+
+        <h1>
+            Will you go<br>
+            out with me?
+        </h1>
+
+        <div class="buttons">
+
+            <button id="yes" onclick="yesClicked()">
+                YES!
+            </button>
+
+            <button id="no" onmouseover="moveNo()">
+                No
+            </button>
+
+        </div>
+
+        <div class="small-text">
+            Better say yes! ♡
+        </div>
+
+    </div>
+
+    <div class="ground"></div>
+
+
+    <script>
+
+        /* YES BUTTON */
+        function yesClicked() {
+
+            document.querySelector("h1").innerHTML =
+                "YAYYYYY!!! 💗<br> I knew you'd say yes!";
+
+            document.querySelector(".small-text").innerHTML =
+                "You just made my day ❤️";
+
+            document.querySelector("#yes").style.display = "none";
+            document.querySelector("#no").style.display = "none";
+
+            createHearts();
+        }
+
+
+        /* NO BUTTON RUNS AWAY */
+        function moveNo() {
+
+            const noButton = document.getElementById("no");
+
+            const maxX = window.innerWidth - 120;
+            const maxY = window.innerHeight - 80;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            noButton.style.position = "fixed";
+            noButton.style.left = randomX + "px";
+            noButton.style.top = randomY + "px";
+        }
+
+
+        /* MORE HEARTS AFTER YES */
+        function createHearts() {
+
+            for (let i = 0; i < 30; i++) {
+
+                const heart = document.createElement("div");
+
+                heart.innerHTML = "♥";
+
+                heart.style.position = "fixed";
+                heart.style.left = Math.random() * 100 + "%";
+                heart.style.bottom = "-30px";
+
+                heart.style.color = "#ff277d";
+                heart.style.fontSize =
+                    (20 + Math.random() * 30) + "px";
+
+                heart.style.animation =
+                    "rise " + (2 + Math.random() * 3) + "s linear";
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }
+        }
+
+    </script>
+
+</body>
+</html>
